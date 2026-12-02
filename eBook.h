@@ -1,3 +1,4 @@
+#pragma once
 #include "book.h"
 // 1. 본인이름학번의 네임스페이스
 // -본인이름학번 네임스페이스 예: 이름이 김프로이고 학번이 3727500일 경우 KimPro3727500
@@ -20,6 +21,12 @@
 // -print(재정의)
 // -출력연산자<<
 // -입력연산자>>
+
+
+
+// 3. 클래스3.h: 지난 실습에서 만든 클래스를 이용
+
+// -print함수를 가상으로 
 namespace Leeseonghui2649027
 {
     class eBook : public book 
@@ -35,18 +42,22 @@ namespace Leeseonghui2649027
         }
     public:
         eBook (const std::string& t = "no title yet", int d = 1, int p = 0, int r =80)
-        :book{t,d,p}, rate{r} { testRate(); price *= double(rate)/100;}
+        :book{t,d,p}, rate{r} { testRate();}
         int getRate() const {return rate; }
-        void setRate(int r) { rate =r; testRate(); price *= double(rate)/100; }
-        void print(std::ostream& os = std::cout) const //상속을 이용하기 떄문에 가능 ) const // book b; b.print(); 
+        int getPrice() const override 
+        {
+            return price *rate/100 ;
+        } 
+        void setRate(int r) { rate =r; testRate();  }
+        virtual void print(std::ostream& os = std::cout) const override //상속을 이용하기 떄문에 가능 ) const // book b; b.print(); 
         {
             os << title << "(";
             os.width(4); os.fill('0');
-            os << id << "): " << price << " won (eBook) " << rate << "%\n";
+            os << id << "): " << getPrice() << " won (eBook) " << rate << "%"<<'\n';
         }
         friend std::ostream& operator<<(std::ostream& os, const eBook& e)
         {
-            e.print(os);
+            e.print(os); 
             return os; 
         }
         friend std::istream& operator>>(std::istream& is, eBook& e)

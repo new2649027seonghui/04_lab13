@@ -1,7 +1,11 @@
 #pragma once
 #include <iostream>
 #include <string>
+// 2. 클래스1.h: 지난 실습에서 만든 클래스에 다음을 추가
 
+// -print함수를 가상으로 , getprice도 가상으로 
+
+// -가상소멸자
 namespace Leeseonghui2649027 
 {
     class book
@@ -49,7 +53,7 @@ namespace Leeseonghui2649027
         void setID(int d){id = d; testID();}
         void setPrice(int p){price = p; testPrice();}
         void setTitle(const std::string& t){title = t;}
-        void print(std::ostream& os = std::cout) const //상속을 이용하기 떄문에 가능 ) const // book b; b.print(); 
+        virtual void print(std::ostream& os = std::cout) const //상속을 이용하기 떄문에 가능 ) const // book b; b.print(); 
         {
             os << title << "(";
             os.width(4); os.fill('0');
@@ -62,8 +66,8 @@ namespace Leeseonghui2649027
         }    
         const std::string& getTitle() const {return title;}
         int getID() const {return id;}
-        int getPrice() const {return price;}
-        
+        virtual int getPrice() const {return price;}
+        // 
         book& operator++()
         {
             ++price;
@@ -90,7 +94,7 @@ namespace Leeseonghui2649027
             price += p; 
             return *this; 
         }
-        
+        virtual ~book() {} //가상소멸자는 이북의 함수를 가상 소멸자로 만들어줌. 가상함수는 그 객체에 맞는 함수를 호출하게 함. 
         // friend int operator+=(book& b1, book& b2 )
         // {
         //     b2.price +=b1.price; 
